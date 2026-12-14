@@ -112,7 +112,10 @@ def validate_csv_row_update_syntax(csv_data):
             if len(update_actions) > 2:
                 errors.append("{} update actions '{}' found in '{}' field but only 2 are allowed".format(str(len(update_actions)), ", ".join(update_actions), k))
             if len(update_actions) == 2:
-                if not (UPDATE_ACTIONS['ADD'] and UPDATE_ACTIONS['DELETE']) in update_actions:
+                if set(update_actions) != {
+                    UPDATE_ACTIONS["ADD"],
+                    UPDATE_ACTIONS["DELETE"],
+                }:
                     errors.append("Invalid combination of update actions '{}' found in '{}' field.".format(", ".join(update_actions), k))
             disallowed_actions = [ua for ua in update_actions if ua not in CSV_REQUIRED_FIELDS_ACTIONS[k]]
             logger.info("allowed actions:")
